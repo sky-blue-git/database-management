@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div id="tableList" class="table-list"></div>
+      <button id="openFormBtn" class="btn-primary sidebar-create-btn" type="button">
+        + Create new table
+      </button>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Create Table Form -->
+      <section id="createTableModal" class="form-card hidden" aria-hidden="true">
+        <div class="form-header">
+          <h2 class="form-title">Create Table</h2>
+          <button id="closeFormBtn" class="close-btn" type="button" aria-label="Close form">
+            X
+          </button>
+        </div>
+
+        <form id="createTableForm" novalidate>
+          <div class="form-group">
+            <label for="tableName">Table name</label>
+            <input
+              type="text"
+              id="tableName"
+              name="tableName"
+              placeholder="Table name"
+              required
+            />
+          </div>
+
+          <div class="fields-header">
+            <span class="field-col-label">Field names</span>
+            <span class="type-col-label">Type</span>
+          </div>
+
+          <div id="fieldsContainer" class="fields-container">
+            <div class="field-row">
+              <input
+                type="text"
+                name="fieldName[]"
+                class="field-name-input"
+                placeholder="Field name"
+                required
+              />
+              <div class="type-select-wrapper">
+                <input
+                  type="text"
+                  name="fieldType[]"
+                  class="field-type-input"
+                  placeholder="Type"
+                  readonly
+                  required
+                />
+                <ul class="type-dropdown hidden" role="listbox">
+                  <li data-value="STRING" role="option">STRING</li>
+                  <li data-value="INTEGER" role="option">INTEGER</li>
+                  <li data-value="BOOLEAN" role="option">BOOLEAN</li>
+                  <li data-value="JSON" role="option">JSON</li>
+                  <li data-value="DOUBLE" role="option">DOUBLE</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="add-field-wrapper">
+            <a href="#" id="addFieldLink" class="add-field-link">Add another field</a>
+          </div>
+
+          <p id="formError" class="form-error hidden"></p>
+
+          <button type="submit" class="btn-primary submit-btn">Create Table</button>
+        </form>
+      </section>
+
+      <!-- Table Records View (shown when a table in sidebar is clicked) -->
+      <section id="tablePreview" class="table-preview hidden">
+        <div class="data-table-wrapper">
+          <table id="dataTable" class="data-table"></table>
+        </div>
+        <button id="insertRecordBtn" class="insert-record-btn" type="button">
+          Insert record
+        </button>
+      </section>
+
+      <!-- Add Record Modal -->
+      <section id="addRecordModal" class="add-record-modal hidden" aria-hidden="true">
+        <div class="add-record-header">
+          <h2 class="add-record-title">Add record</h2>
+          <button
+            id="closeRecordModalBtn"
+            class="add-record-close-btn"
+            type="button"
+            aria-label="Close add record form"
+          >
+            X
+          </button>
+        </div>
+
+        <form id="addRecordForm" novalidate>
+          <div id="recordFieldsContainer" class="record-fields-container"></div>
+          <p id="recordFormError" class="record-form-error hidden"></p>
+          <button type="submit" class="add-record-submit-btn">Add record</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
